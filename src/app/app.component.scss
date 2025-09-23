@@ -1,0 +1,136 @@
+/* Host component styling */
+:host {
+  display: block;
+  background: #f8f9fa;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 2rem;
+}
+
+/* Card for the form */
+.form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Headings */
+h4.display-6 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* Shared input styling */
+.form-control {
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  transition: border-color 0.2s ease-in-out;
+  width: 100%;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 4px rgba(13, 110, 253, 0.25);
+}
+
+/* Labels */
+label {
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0b5ed7;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-danger:hover {
+  background-color: #bb2d3b;
+  border-color: #bb2d3b;
+}
+
+/* Table styles */
+.table {
+  background-color: #fff;
+  margin-top: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.table thead th {
+  background-color: #0d6efd;
+  color: #fff;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table tbody td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Specific field groupings — optional extra classes for clarity */
+.student-name,
+.company-name,
+.job-role,
+.interview,
+.placement-details {
+  margin-bottom: 1rem;
+
+  label {
+    color: #333;
+    font-weight: 600;
+  }
+
+  .form-control {
+    background-color: #fdfdfd;
+  }
+}
+
+/* Modal */
+.modal-content {
+  border-radius: 12px;
+}
+
+.modal-header {
+  background-color: #0d6efd;
+  color: #fff;
+  border-bottom: none;
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+.btn-close {
+  filter: invert(1);
+}
+
+/* Error text */
+.text-danger {
+  font-size: 0.8rem;
+}

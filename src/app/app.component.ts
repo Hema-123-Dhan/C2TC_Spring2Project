@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { OwnerService } from './owner.service';
+import { StudentService } from './student.service'; // <-- your new service
 
 @Component({
   selector: 'app-root',
@@ -8,69 +8,79 @@ import { OwnerService } from './owner.service';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'owner-module';
+  title = 'student-placement-module';
 
-  constructor(private ownerService: OwnerService) {
-    this.getOwnerDetails();
+  constructor(private studentService: StudentService) {
+    this.getStudentDetails();
   }
 
+  // Register new student placement record
   register(registerForm: NgForm) {
-    this.ownerService.registerOwner(registerForm.value).subscribe(
+    this.studentService.registerStudent(registerForm.value).subscribe(
       (resp: any) => {
         console.log(resp);
         registerForm.reset();
-        this.getOwnerDetails();
+        this.getStudentDetails();
       },
       (err: any) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }
 
-  getOwnerDetails() {
-    this.ownerService.getOwners().subscribe(
+  // Fetch all records
+  getStudentDetails() {
+    this.studentService.getStudents().subscribe(
       (resp) => {
         console.log(resp);
-        this.ownerDetails = resp;
+        this.studentDetails = resp;
       },
       (err) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }
 
-  ownerDetails = null as any;
+  // array of records
+  studentDetails: any = null;
 
-  deleteOwner(owner: any) {
-    this.ownerService.deleteOwner(owner.ownerid).subscribe(
+  // Delete record
+  deleteStudent(student: any) {
+    this.studentService.deleteStudent(student.id).subscribe(
       (resp) => {
         console.log(resp);
-        this.getOwnerDetails();
+        this.getStudentDetails();
       },
       (err) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }
 
-  ownerToUpdate = {
-    ownerid: null as any,
-    ownername: "",
-    address: ""
+  // Object used in edit modal
+  studentToUpdate = {
+    id: null as any,
+    studentname: '',
+    companyname: '',
+    jobrole: '',
+    interview: '',
+    placementdetails: ''
   };
 
-  edit(owner: any) {
-    this.ownerToUpdate = { ...owner };
+  // Fill modal with selected record
+  edit(student: any) {
+    this.studentToUpdate = { ...student };
   }
 
-  updateOwner() {
-    this.ownerService.updateOwner(this.ownerToUpdate).subscribe(
+  // Update record
+  updateStudent() {
+    this.studentService.updateStudent(this.studentToUpdate).subscribe(
       (resp) => {
         console.log(resp);
-        this.getOwnerDetails();
+        this.getStudentDetails();
       },
       (err) => {
-        console.log(err);
+        console.error(err);
       }
     );
   }

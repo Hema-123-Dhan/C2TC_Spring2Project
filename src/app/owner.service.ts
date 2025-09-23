@@ -4,23 +4,30 @@ import { Injectable } from '@angular/core';
 @Injectable({
   providedIn: 'root'
 })
-export class OwnerService {
-  API="http://localhost:8080";
-  public registerOwner(ownerData: any)
-  {
-    return this.http.post(`${this.API}/ownerservice` , ownerData);
-  }
+export class StudentService {
+  API = 'http://localhost:8080'; // your backend base URL
 
-  public getOwners(){
-    return this.http.get(`${this.API}/ownerservice`);
-  }
-
-  public deleteOwner(ownerId:any){
-    return this.http.delete(`${this.API}/ownerservice/${ownerId}`);
-  }
-
-  public updateOwner(owner: any){
-    return this.http.put(`${this.API}/ownerservice/${owner.ownerid}`, owner);
-  }
   constructor(private http: HttpClient) { }
+
+  // Register a new student placement record
+  public registerStudent(studentData: any) {
+    // studentData should contain: studentname, companyname, jobrole, interview, placementdetails
+    return this.http.post(${this.API}/studentservice, studentData);
+  }
+
+  // Get all student placement records
+  public getStudents() {
+    return this.http.get(${this.API}/studentservice);
+  }
+
+  // Delete a student placement record
+  public deleteStudent(studentId: any) {
+    return this.http.delete(${this.API}/studentservice/${studentId});
+  }
+
+  // Update a student placement record
+  public updateStudent(student: any) {
+    // student object should contain id and updated fields
+    return this.http.put(${this.API}/studentservice/${student.id}, student);
+  }
 }
